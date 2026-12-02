@@ -352,7 +352,9 @@ function lisaEelseadistatudSõit() {
 
   if (eelseadistus.kasutaViimastLõppnäitu) {
     const sõit = viimaseKuupäevagaSõit();
-    algNäiduSisend.value = sõit.lõppNäit;
+    // Esimese sõidu puhul puudub eelmine lõppnäit. Jätame siis
+    // algnäidu kasutaja täita, kuid lisame siiski marsruudi ja eesmärgi.
+    algNäiduSisend.value = sõit ? sõit.lõppNäit : "";
   }
 
   uuendaEelseadistatudLõppnäitu();
@@ -361,9 +363,9 @@ function lisaEelseadistatudSõit() {
 }
 
 function uuendaEelseadistatudSõiduNuppu() {
-  const vajabVarasematSõitu = eelseadistus.kasutaViimastLõppnäitu;
-  eelseadistatudSõiduNupp.disabled =
-    !onEelseadistusTäidetud() || (vajabVarasematSõitu && sõidud.length === 0);
+  // Eelseadistust saab kasutada ka päris esimese sõidu lisamisel.
+  // Sel juhul jääb spidomeetri algnäit tühjaks, kui eelmist sõitu pole.
+  eelseadistatudSõiduNupp.disabled = !onEelseadistusTäidetud();
 }
 
 function käsitleAlgNäiduMuutmist() {
