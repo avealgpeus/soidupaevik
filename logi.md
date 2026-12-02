@@ -10,6 +10,7 @@
 - Kasutaja märkis õigustatult, et Workerite vaatele jõudmine tulenes minu eelmisest juhisest. Kontrollisin kohalikku Git-seisu: projekti failid on praegu veel Gitile lisamata ning kaustal puudub GitHubi kaugühendus. Enne Cloudflare'is „Deploy” vajutamist tuleb seega projektifailid koos `wrangler.jsonc`-iga GitHubi hoidlasse lisada ja saata, et Cloudflare saaks need hoidlast kätte.
 - Kasutaja andis loa ühendada projekt GitHubi hoidlaga `avealgpeus/soidupaevik`. Esimene katse lisada GitHubi kaugühendus ja teha projektifailidest commit ei õnnestunud, sest piiratud keskkond ei saanud luua `.git/config` ja `.git/index.lock` lukufaile. Jätkan sama toiminguga pärast laiendatud failisüsteemiõiguse kinnitamist.
 - Laiendatud õigusega lisasin GitHubi kaugühenduse ning lisasin projektifailid commit'i ettevalmistusse. Commit jäi tegemata, sest Gitil puudub selles arvutis autoriteave. Edasiliikumiseks on vaja kasutaja kinnitatud commit'i nime ja e-posti aadressi või GitHubi no-reply aadressi kasutamise otsust.
+- Kasutaja kinnitas GitHubi no-reply aadressi kasutamise. Seadistasin selles hoidlas commit'i autoriks „Ave Algpeus” ja aadressiks `avealgpeus@users.noreply.github.com`, tegin esimese commit'i ning saatsin haru `master` edukalt GitHubi hoidlasse `avealgpeus/soidupaevik`. Hoidla sisaldab nüüd rakenduse faile ja Cloudflare Workerite staatiliste failide seadistust.
 
 ## 2026-12-01
 
