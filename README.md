@@ -94,5 +94,5 @@ Nõuded - Projekti käivitamiseks on vaja ainult veebibrauserit. Rakendus ei vaj
 3. **Eelseadistatud sõidu seadistamine** nupu kaudu on võimalik seadistada kasutaja jaoks tihti kasutuselolev marsruut. **Eelseadistatud sõidu lisamine** nupu kaudu saab selle lisada.
 5. Sõitude tabelis saab kirjeid pliiatsiikooniga muuta ja prügikastiikooniga kustutada.
 6. Kuupäevavahemiku abil saab tabelis sõite filtreerida.
-7. Kasuta nuppe **Ekspordi CSV** või **Ekspordi PDF**, et andmeid eksportida.
+7. Kasuta nuppe **Ekspordi CSV** või **Ekspordi PDF**, et andmeid eksportida. Lisaks on võimalik **Saada PDF e-mailile** kaudu saata PDF fail otse postkasti.
 8. **Kustuta kogu info** nupu kaudu on võimalik kustutada nii üldandmed kui ka sisestatud sõidud.
