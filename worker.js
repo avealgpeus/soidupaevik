@@ -14,6 +14,14 @@ export default {
       return saadaPdfEmail(päring, keskkond);
     }
 
+    if (url.pathname === "/api/pdf") {
+      if (päring.method !== "POST") {
+        return jsonVastus({ teade: "Meetod ei ole lubatud." }, 405);
+      }
+
+      return ekspordiPdf(päring);
+    }
+
     return keskkond.ASSETS.fetch(päring);
   },
 };
@@ -79,6 +87,22 @@ async function saadaPdfEmail(päring, keskkond) {
   return jsonVastus({ teade: "PDF on e-postiga saadetud." });
 }
 
+async function ekspordiPdf(päring) {
+  const andmed = await päring.json().catch(() => null);
+
+  if (!andmed?.raport || !onKehtivRaport(andmed.raport)) {
+    return jsonVastus({ teade: "PDF-i andmed ei ole korrektsed." }, 400);
+  }
+
+  const failinimi = `Soidupaevik_${turvalineFailiOsa(andmed.raport.periood)}.pdf`;
+  return new Response(looPdf(andmed.raport), {
+    headers: {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `inline; filename="${failinimi}"`,
+    },
+  });
+}
+
 function onKehtivRaport(raport) {
   return (
     raport &&
@@ -121,48 +145,43 @@ async function onSaatmisePaus(päring, email) {
 
 function looPdf(raport) {
   const üldandmed = raport.üldandmed;
-  const read = [
-    "Isikliku sõiduauto kasutamine - Sõidupäevik",
-    `Periood: ${turvalineTekst(raport.periood, 100)}`,
-    "",
-    `Ettevõte: ${turvalineTekst(üldandmed.ettevõte, 120)}`,
-    `Kasutaja: ${turvalineTekst(üldandmed.kasutaja, 120)}`,
-    `Amet: ${turvalineTekst(üldandmed.amet, 120)}`,
-    `Auto reg. nr.: ${turvalineTekst(üldandmed.autoRegNr, 60)}`,
-    `KM. hind: ${turvalineTekst(üldandmed.kmHind, 30)} €`,
-  ];
+  const käsud = [];
+  const tekst = (x, y, väärtus, suurus = 9) => käsud.push(`BT /F1 ${suurus} Tf 1 0 0 1 ${x} ${y} Tm (${põgenaPdfTekst(turvalineTekst(väärtus, 70))}) Tj ET`);
+  const raam = (x, y, laius, kõrgus) => käsud.push(`0.6 w ${x} ${y} ${laius} ${kõrgus} re S`);
+  const veerud = [21, 93, 185, 255, 383, 526, 574];
 
-  const lisainfo = turvalineTekst(üldandmed.lisainfo, 300);
+  tekst(21, 806, "Isikliku sõiduauto kasutamine - Sõidupäevik", 11);
+  tekst(21, 784, `Periood: ${raport.periood}`, 10);
+  [
+    `Ettevõte: ${üldandmed.ettevõte}`,
+    `Kasutaja: ${üldandmed.kasutaja}`,
+    `Amet: ${üldandmed.amet}`,
+    `Auto reg. nr.: ${üldandmed.autoRegNr}`,
+    üldandmed.lisainfo,
+    `Km. hind: ${üldandmed.kmHind} €`,
+  ].filter(Boolean).forEach((rida, indeks) => tekst(21, 748 - indeks * 15, rida, 9));
 
-  if (lisainfo) {
-    read.push(`Lisainfo: ${lisainfo}`);
-  }
-
-  read.push("", "Kuupäev | Marsruut | Eesmärk | Algusnäit | Lõppnäit | KM");
-
-  raport.sõidud.forEach((sõit) => {
-    read.push(
-      [
-        turvalineTekst(sõit.kuupäev, 20),
-        turvalineTekst(sõit.marsruut, 90),
-        turvalineTekst(sõit.eesmärk, 70),
-        turvalineTekst(sõit.algNäit, 30),
-        turvalineTekst(sõit.lõppNäit, 30),
-        turvalineTekst(sõit.kilomeetrid, 30),
-      ].join(" | "),
-    );
+  const tabeliÜlaosa = 650;
+  const reaKõrgus = 25;
+  const päised = ["Kuupäev", "Marsruut", "Eesmärk", "Spidomeetri algnäit", "Spidomeetri lõppnäit", "KM"];
+  raam(21, tabeliÜlaosa - reaKõrgus, 553, reaKõrgus);
+  veerud.slice(1, -1).forEach((x) => käsud.push(`${x} ${tabeliÜlaosa - reaKõrgus} m ${x} ${tabeliÜlaosa} l S`));
+  päised.forEach((päis, indeks) => tekst(veerud[indeks] + 6, tabeliÜlaosa - 16, päis, 7));
+  raport.sõidud.slice(0, 14).forEach((sõit, indeks) => {
+    const y = tabeliÜlaosa - reaKõrgus * (indeks + 2);
+    raam(21, y, 553, reaKõrgus);
+    veerud.slice(1, -1).forEach((x) => käsud.push(`${x} ${y} m ${x} ${y + reaKõrgus} l S`));
+    [sõit.kuupäev, sõit.marsruut, sõit.eesmärk, sõit.algNäit, sõit.lõppNäit, sõit.kilomeetrid].forEach((väärtus, veerg) => tekst(veerud[veerg] + 6, y + 9, väärtus, 7));
   });
-
-  read.push(
-    "",
-    `Tööpäevi: ${turvalineTekst(raport.tööpäevi, 20)}`,
-    `Km kokku: ${turvalineTekst(raport.koguläbisõit, 30)}`,
-    `Summa kokku: ${turvalineTekst(raport.summa, 30)} €`,
-    "Hüvitise maksimummäär kuus: 335 €",
-  );
-
-  const murtudRead = read.flatMap((rida) => murraPdfRida(rida, 94));
-  return looPdfBaidid(murtudRead);
+  const all = tabeliÜlaosa - reaKõrgus * (raport.sõidud.slice(0, 14).length + 2) - 25;
+  tekst(21, all, `Tööpäevi: ${raport.tööpäevi}`, 9);
+  tekst(21, all - 16, `Isikliku auto omanik: ${üldandmed.kasutaja}`, 9);
+  const sx = 426; const sy = all - 96;
+  raam(sx, sy, 148, 96); käsud.push(`${sx + 100} ${sy} m ${sx + 100} ${sy + 96} l S`, `${sx} ${sy + 72} m ${sx + 148} ${sy + 72} l S`, `${sx} ${sy + 48} m ${sx + 148} ${sy + 48} l S`, `${sx} ${sy + 24} m ${sx + 148} ${sy + 24} l S`);
+  tekst(sx + 7, sy + 79, "Km kokku:", 8); tekst(sx + 165, sy + 79, raport.koguläbisõit, 8);
+  tekst(sx + 7, sy + 55, "Summa kokku:", 8); tekst(sx + 165, sy + 55, `${raport.summa} €`, 8);
+  tekst(sx + 7, sy + 12, "Hüvitise maksimummäär kuus:", 8); tekst(sx + 165, sy + 12, "335 €", 8);
+  return looPdfBaidid([`__RAW__${käsud.join("\n")}`]);
 }
 
 function murraPdfRida(rida, maksimaalnePikkus) {
@@ -234,6 +253,10 @@ function looLeheSisu(read) {
   const käsud = ["BT", "/F1 9 Tf", "36 806 Td", "14 TL"];
 
   read.forEach((rida) => {
+    if (rida.startsWith("__RAW__")) {
+      käsud.push("ET", rida.slice(7));
+      return;
+    }
     käsud.push(`(${põgenaPdfTekst(rida)}) Tj`, "T*");
   });
 

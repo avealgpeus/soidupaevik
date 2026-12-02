@@ -584,7 +584,23 @@ function ekspordiCsv() {
   laadiFailAlla(fail, csvFailiNimi());
 }
 
-function ekspordiPdf() {
+async function ekspordiPdf() {
+  const vastus = await fetch("/api/pdf", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ raport: looPdfEpostiRaport() }),
+  });
+
+  if (!vastus.ok) {
+    return;
+  }
+
+  const pdfUrl = URL.createObjectURL(await vastus.blob());
+  window.open(pdfUrl, "_blank", "noopener");
+  window.setTimeout(() => URL.revokeObjectURL(pdfUrl), 60_000);
+}
+
+function ekspordiPdfPrintvaade() {
   const eksporditavadSõidud = järjestatudSõidud(filtreeritudSõidud());
   const koguläbisõit = eksporditavadSõidud.reduce(
     (summa, sõit) => summa + sõit.kilomeetrid,
@@ -679,7 +695,7 @@ function ekspordiPdf() {
 
 function avaPdfEmailiVorm() {
   pdfEmailiVorm.hidden = !pdfEmailiVorm.hidden;
-  pdfEmailiTeade.textContent = "";
+  näitaPdfEmailiTeadet("");
 
   if (!pdfEmailiVorm.hidden) {
     pdfEmailiSisend.focus();
@@ -697,7 +713,12 @@ function laadiPdfEmail() {
 function kustutaPdfEmail() {
   localStorage.removeItem(PDF_EMAILI_VÕTI);
   pdfEmailiSisend.value = "";
-  pdfEmailiTeade.textContent = "Salvestatud e-posti aadress on kustutatud.";
+  näitaPdfEmailiTeadet("Salvestatud e-posti aadress on kustutatud.", true);
+}
+
+function näitaPdfEmailiTeadet(teade, onEdu = false) {
+  pdfEmailiTeade.textContent = teade;
+  pdfEmailiTeade.classList.toggle("vormi-teade--edu", Boolean(teade) && onEdu);
 }
 
 async function saadaPdfEmailile(sündmus) {
@@ -705,13 +726,13 @@ async function saadaPdfEmailile(sündmus) {
   const email = pdfEmailiSisend.value.trim();
 
   if (!email || !pdfEmailiSisend.validity.valid) {
-    pdfEmailiTeade.textContent = "Sisesta korrektne e-posti aadress.";
+    näitaPdfEmailiTeadet("Sisesta korrektne e-posti aadress.");
     return;
   }
 
   saadaPdfEmailNupp.disabled = true;
   saadaPdfEmailNupp.textContent = "Saadan…";
-  pdfEmailiTeade.textContent = "";
+  näitaPdfEmailiTeadet("");
 
   try {
     const vastus = await fetch("/api/send-pdf", {
@@ -726,9 +747,9 @@ async function saadaPdfEmailile(sündmus) {
     }
 
     localStorage.setItem(PDF_EMAILI_VÕTI, email);
-    pdfEmailiTeade.textContent = "PDF on e-postiga saadetud.";
+    näitaPdfEmailiTeadet("PDF on e-postiga saadetud.", true);
   } catch (viga) {
-    pdfEmailiTeade.textContent = viga.message || "PDF-i saatmine ebaõnnestus. Proovi uuesti.";
+    näitaPdfEmailiTeadet(viga.message || "PDF-i saatmine ebaõnnestus. Proovi uuesti.");
   } finally {
     saadaPdfEmailNupp.disabled = false;
     saadaPdfEmailNupp.textContent = "Saada";
