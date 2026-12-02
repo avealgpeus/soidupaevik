@@ -1,5 +1,6 @@
 const MAX_SÕITUDE_ARV = 500;
 const MAX_PÄRINGU_SUURUS = 1_000_000;
+const SAATMISE_PAUS_SEKUNDITES = 60;
 
 export default {
   async fetch(päring, keskkond) {
@@ -40,6 +41,14 @@ async function saadaPdfEmail(päring, keskkond) {
 
   if (!onKehtivEmail(email)) {
     return jsonVastus({ teade: "Sisesta korrektne e-posti aadress." }, 400);
+  }
+
+  if (!onLubatudSaaja(email, keskkond.ALLOWED_PDF_RECIPIENTS)) {
+    return jsonVastus({ teade: "Sellele e-mailile ei saa dokumenti saata" }, 403);
+  }
+
+  if (await onSaatmisePaus(päring, email)) {
+    return jsonVastus({ teade: "Palun oota enne järgmist saatmist üks minut." }, 429);
   }
 
   if (!onKehtivRaport(andmed.raport)) {
@@ -83,6 +92,31 @@ function onKehtivRaport(raport) {
 
 function onKehtivEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function onLubatudSaaja(email, lubatudSaajad) {
+  const saajad = String(lubatudSaajad || "")
+    .split(",")
+    .map((saaja) => saaja.trim().toLowerCase())
+    .filter(Boolean);
+
+  return saajad.includes(email.toLowerCase());
+}
+
+async function onSaatmisePaus(päring, email) {
+  const ip = päring.headers.get("CF-Connecting-IP") || "tundmatu";
+  const võti = new Request(`https://saatmise-piir.invalid/${encodeURIComponent(ip)}-${encodeURIComponent(email.toLowerCase())}`);
+  const vahemälus = await caches.default.match(võti);
+
+  if (vahemälus) {
+    return true;
+  }
+
+  await caches.default.put(
+    võti,
+    new Response("1", { headers: { "Cache-Control": `max-age=${SAATMISE_PAUS_SEKUNDITES}` } }),
+  );
+  return false;
 }
 
 function looPdf(raport) {
