@@ -3,6 +3,9 @@
   "main": "worker.js",
   "compatibility_date": "2026-12-02",
   "workers_dev": false,
+  "browser": {
+    "binding": "BROWSER"
+  },
   "vars": {
     "ALLOWED_PDF_RECIPIENTS": "heiko_kraaner@msn.com,ave.algpeus@gmail.com",
     "RESEND_FROM_EMAIL": "Sõidupäevik <noreply@mail.lunaly.ee>"

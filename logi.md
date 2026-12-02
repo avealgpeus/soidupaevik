@@ -2,6 +2,9 @@
 
 ## 2026-12-02
 
+- Kasutaja kinnitas, et e-kirjaga saadud PDF ei vasta brauseri „Ekspordi PDF” kujundusele ning palus töö tegelikult lõpuni teha. Cloudflare Workeri sätetes lisasin Browser Run sidumise nimega `BROWSER`. See võimaldab Workeril genereerida PDF-i HTML-ist, mitte ehitada seda käsitsi PDF-käskudega.
+- Kontrollisin Cloudflare'i Browser Run ametlikku dokumentatsiooni. Otsus: brauseri ekspordinupp jääb kasutaja poolt heaks kiidetud printvaate peale; e-kirja manus renderdatakse Workerist samasuguse HTML-tabeli, üldandmete ja kokkuvõtte malliga. Lisati sidumine püsivalt ka `wrangler.jsonc` faili ja Worker kasutab `BROWSER.quickAction("pdf", …)` kutset.
+
 - Kasutaja proovis saata PDF-i e-postiga ning sai teate „E-posti saatmine pole veel seadistatud.”. Kontrollisin Workeri koodi: see teade tagastatakse ainult siis, kui Cloudflare'i tootmis-Workerist puudub `RESEND_API_KEY` või `RESEND_FROM_EMAIL`. Rakenduse kood ei ole selles kohas vigane; enne saatmise kasutamist tuleb need kaks väärtust Cloudflare'is määrata. Kontroll näitas ka, et kohandatud domeeni ja lubatud adressaatide eraldi tööharud (#3 ja #4) ootavad veel kasutaja kinnitust ega ole `main`-harus.
 - Kasutaja kinnitas e-posti saatmise lõpuleviimise. Ühendasin issue #3 kohandatud domeeni Workeri seadistuse ja issue #4 lubatud adressaatide kontrolli eraldi ühe-commit'iliste muudatustena `main`-harusse ning saatsin need GitHubi. Cloudflare'i GitHubi automaatne build käivitus commit'ist `29f3103`; kohalikus terminalis `npx` puudus, kuid sellel ei ole automaatse avaldamise tõttu mõju.
 - Lisasin Cloudflare Workeri tootmiskeskkonda muutujad `RESEND_FROM_EMAIL` väärtusega `Sõidupäevik <noreply@mail.lunaly.ee>` ning `ALLOWED_PDF_RECIPIENTS` väärtusega kasutaja määratud kaks aadressi. Muutujad salvestusid ja Cloudflare kuvab need tootmises. Puudub veel ainult salajane `RESEND_API_KEY`, mida ei salvestata projekti ega töölogisse.

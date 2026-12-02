@@ -584,20 +584,10 @@ function ekspordiCsv() {
   laadiFailAlla(fail, csvFailiNimi());
 }
 
-async function ekspordiPdf() {
-  const vastus = await fetch("/api/pdf", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ raport: looPdfEpostiRaport() }),
-  });
-
-  if (!vastus.ok) {
-    return;
-  }
-
-  const pdfUrl = URL.createObjectURL(await vastus.blob());
-  window.open(pdfUrl, "_blank", "noopener");
-  window.setTimeout(() => URL.revokeObjectURL(pdfUrl), 60_000);
+function ekspordiPdf() {
+  // Brauseri printvaade on kasutaja poolt heaks kiidetud PDF-i kujundus.
+  // E-postiga saatmine kasutab sama sisu serveris renderdatud PDF-ina.
+  ekspordiPdfPrintvaade();
 }
 
 function ekspordiPdfPrintvaade() {
