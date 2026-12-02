@@ -2,6 +2,8 @@
 
 ## 2026-12-02
 
+- Kasutaja proovis saata PDF-i e-postiga ning sai teate „E-posti saatmine pole veel seadistatud.”. Kontrollisin Workeri koodi: see teade tagastatakse ainult siis, kui Cloudflare'i tootmis-Workerist puudub `RESEND_API_KEY` või `RESEND_FROM_EMAIL`. Rakenduse kood ei ole selles kohas vigane; enne saatmise kasutamist tuleb need kaks väärtust Cloudflare'is määrata. Kontroll näitas ka, et kohandatud domeeni ja lubatud adressaatide eraldi tööharud (#3 ja #4) ootavad veel kasutaja kinnitust ega ole `main`-harus.
+
 - Kasutaja teatas, et eelseadistatud sõidu lisamise nupp oli pärast seadistuse salvestamist keelatud. Täpsustasin soovitud käitumist: esimese sõidu puhul peab nupp olema aktiivne, kui eelseadistuses on marsruut ja sõidu eesmärk; kuna varasemat sõitu pole, jääb spidomeetri algnäit tühjaks ning kasutaja sisestab näidud ise. Lõin GitHubis selle paranduse jaoks issue'i #5 ja eraldi tööharu `codex/issue-5-preset-first-trip`.
 - Muutsin eelseadistatud sõidu nupu tingimust: nupu aktiivsus sõltub nüüd ainult marsruudi ja eesmärgi olemasolust. Eelmise lõppnäidu kasutamise valik ei keela enam esimest sõitu. Eelseadistuse rakendamisel kontrollitakse eelmist sõitu turvaliselt; kui seda pole, ei proovita lõppnäitu lugeda ja algnäit jääb tühjaks.
 - Kontrollisin muudatust JavaScripti süntaksikontrolliga (`node --check script.js`) ja Git-i vormingukontrolliga (`git diff --check`); mõlemad lõpetasid veata.
