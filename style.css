@@ -340,6 +340,32 @@ button:hover {
   margin: 0;
 }
 
+.pdf-emaili-vorm {
+  display: grid;
+  grid-template-columns: minmax(240px, 360px) auto;
+  align-items: end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.pdf-emaili-vorm[hidden] {
+  display: none;
+}
+
+.pdf-emaili-tegevused {
+  display: flex;
+  gap: 12px;
+}
+
+.pdf-emaili-tegevused button {
+  margin: 0;
+}
+
+.pdf-emaili-vorm .vormi-teade {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
 .filtri-kuupäev {
   position: relative;
 }
@@ -450,5 +476,9 @@ dialog h2 {
 
   .kuu-navigeerimine h2 {
     font-size: 1.15rem;
+  }
+
+  .pdf-emaili-vorm {
+    grid-template-columns: 1fr;
   }
 }

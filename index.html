@@ -220,7 +220,21 @@
         <div class="ekspordi-tegevused">
           <button type="button" id="ekspordi-csv">Ekspordi CSV</button>
           <button type="button" id="ekspordi-pdf">Ekspordi PDF</button>
+          <button type="button" id="ava-pdf-emaili-vorm">Saada PDF e-mailile</button>
         </div>
+        <form id="pdf-emaili-vorm" class="pdf-emaili-vorm" novalidate hidden>
+          <label>
+            Saaja e-posti aadress
+            <input type="email" id="pdf-email" name="pdfEmail" autocomplete="email" />
+          </label>
+          <div class="pdf-emaili-tegevused">
+            <button type="submit" id="saada-pdf-email">Saada</button>
+            <button type="button" id="kustuta-pdf-email" class="teisene-nupp">
+              Kustuta salvestatud e-post
+            </button>
+          </div>
+          <p class="vormi-teade" id="pdf-emaili-teade" role="alert"></p>
+        </form>
 
         <div class="tabeli-kerimine">
           <table>

@@ -3,6 +3,7 @@
 const SALVESTUSE_VÕTI = "sõidupäeviku-sõidud";
 const ÜLDANDMETE_VÕTI = "sõidupäeviku-üldandmed";
 const EELSEADISTUSE_VÕTI = "sõidupäeviku-eelseadistus";
+const PDF_EMAILI_VÕTI = "sõidupäeviku-pdf-email";
 const HÜVITISE_MAKSIMUMMÄÄR = 335;
 const kuuNimed = [
   "jaanuaris",
@@ -53,6 +54,12 @@ const praeguseKuuFiltriNupp = document.getElementById("praegune-kuu-filter");
 const eelmiseKuuFiltriNupp = document.getElementById("eelmine-kuu-filter");
 const csvEkspordiNupp = document.getElementById("ekspordi-csv");
 const pdfEkspordiNupp = document.getElementById("ekspordi-pdf");
+const avaPdfEmailiVormNupp = document.getElementById("ava-pdf-emaili-vorm");
+const pdfEmailiVorm = document.getElementById("pdf-emaili-vorm");
+const pdfEmailiSisend = document.getElementById("pdf-email");
+const saadaPdfEmailNupp = document.getElementById("saada-pdf-email");
+const kustutaPdfEmailNupp = document.getElementById("kustuta-pdf-email");
+const pdfEmailiTeade = document.getElementById("pdf-emaili-teade");
 const kuuPealkiri = document.getElementById("kuu-pealkiri");
 const kuuLäbisõit = document.getElementById("kuu-läbisõit");
 const kuuSumma = document.getElementById("kuu-summa");
@@ -77,6 +84,7 @@ let kasutatakseEelseadistust = false;
 
 kuupäevaSisend.value = tänaneKuupäev();
 laadiÜldandmed();
+laadiPdfEmail();
 kuvaSõidud();
 
 sõiduVorm.addEventListener("submit", lisaSõit);
@@ -100,6 +108,9 @@ eelmiseKuuFiltriNupp.addEventListener("click", (sündmus) => {
 document.addEventListener("click", sulgeKiirvalikudVäljaspoolKlikil);
 csvEkspordiNupp.addEventListener("click", ekspordiCsv);
 pdfEkspordiNupp.addEventListener("click", ekspordiPdf);
+avaPdfEmailiVormNupp.addEventListener("click", avaPdfEmailiVorm);
+pdfEmailiVorm.addEventListener("submit", saadaPdfEmailile);
+kustutaPdfEmailNupp.addEventListener("click", kustutaPdfEmail);
 eelseadistatudSõiduNupp.addEventListener("click", lisaEelseadistatudSõit);
 eelseadistuseAvaja.addEventListener("click", avaEelseadistuseAken);
 eelseadistuseVorm.addEventListener("submit", salvestaEelseadistus);
@@ -662,6 +673,97 @@ function ekspordiPdf() {
   printimisAken.document.close();
   printimisAken.focus();
   printimisAken.print();
+}
+
+function avaPdfEmailiVorm() {
+  pdfEmailiVorm.hidden = !pdfEmailiVorm.hidden;
+  pdfEmailiTeade.textContent = "";
+
+  if (!pdfEmailiVorm.hidden) {
+    pdfEmailiSisend.focus();
+  }
+}
+
+function laadiPdfEmail() {
+  const salvestatudEmail = localStorage.getItem(PDF_EMAILI_VÕTI);
+
+  if (salvestatudEmail) {
+    pdfEmailiSisend.value = salvestatudEmail;
+  }
+}
+
+function kustutaPdfEmail() {
+  localStorage.removeItem(PDF_EMAILI_VÕTI);
+  pdfEmailiSisend.value = "";
+  pdfEmailiTeade.textContent = "Salvestatud e-posti aadress on kustutatud.";
+}
+
+async function saadaPdfEmailile(sündmus) {
+  sündmus.preventDefault();
+  const email = pdfEmailiSisend.value.trim();
+
+  if (!email || !pdfEmailiSisend.validity.valid) {
+    pdfEmailiTeade.textContent = "Sisesta korrektne e-posti aadress.";
+    return;
+  }
+
+  saadaPdfEmailNupp.disabled = true;
+  saadaPdfEmailNupp.textContent = "Saadan…";
+  pdfEmailiTeade.textContent = "";
+
+  try {
+    const vastus = await fetch("/api/send-pdf", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, raport: looPdfEpostiRaport() }),
+    });
+    const vastuseAndmed = await vastus.json().catch(() => ({}));
+
+    if (!vastus.ok) {
+      throw new Error(vastuseAndmed.teade || "PDF-i saatmine ebaõnnestus. Proovi uuesti.");
+    }
+
+    localStorage.setItem(PDF_EMAILI_VÕTI, email);
+    pdfEmailiTeade.textContent = "PDF on e-postiga saadetud.";
+  } catch (viga) {
+    pdfEmailiTeade.textContent = viga.message || "PDF-i saatmine ebaõnnestus. Proovi uuesti.";
+  } finally {
+    saadaPdfEmailNupp.disabled = false;
+    saadaPdfEmailNupp.textContent = "Saada";
+  }
+}
+
+function looPdfEpostiRaport() {
+  const eksporditavadSõidud = järjestatudSõidud(filtreeritudSõidud());
+  const koguläbisõit = eksporditavadSõidud.reduce(
+    (summa, sõit) => summa + sõit.kilomeetrid,
+    0,
+  );
+  const kmHind = Number(document.getElementById("km-hind").value) || 0;
+  const üldandmed = new FormData(üldandmeteVorm);
+
+  return {
+    periood: ekspordiPeriood(),
+    üldandmed: {
+      ettevõte: üldandmed.get("ettevõte") || "",
+      kasutaja: üldandmed.get("kasutaja") || "",
+      amet: üldandmed.get("amet") || "",
+      autoRegNr: üldandmed.get("autoRegNr") || "",
+      lisainfo: üldandmed.get("lisainfo") || "",
+      kmHind: vormindaKmHind(kmHind),
+    },
+    sõidud: eksporditavadSõidud.map((sõit) => ({
+      kuupäev: vormindaKuupäev(sõit.kuupäev),
+      marsruut: sõit.marsruut,
+      eesmärk: sõit.eesmärk,
+      algNäit: vormindaKilomeetrid(sõit.algNäit),
+      lõppNäit: vormindaKilomeetrid(sõit.lõppNäit),
+      kilomeetrid: vormindaKilomeetrid(sõit.kilomeetrid),
+    })),
+    tööpäevi: tööpäevadeArv(eksporditavadSõidud),
+    koguläbisõit: vormindaKilomeetrid(koguläbisõit),
+    summa: vormindaSumma(koguläbisõit * kmHind),
+  };
 }
 
 function järjestatudSõidud(sõidudJärjestamiseks) {

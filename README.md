@@ -88,11 +88,24 @@ Projekt loetakse valmis, kui:
 
 Nõuded - Projekti käivitamiseks on vaja ainult veebibrauserit. Rakendus ei vaja eraldi serverit ega andmebaasi, sest sõitude andmed salvestatakse brauseri LocalStorage’i.
 
+## PDF e-postiga saatmise seadistamine
+
+PDF-i e-postiga saatmine kasutab Cloudflare Workerit ja Resendi e-posti API-t. Resendi API-võtit ei lisata kunagi lähtekoodi ega GitHubi.
+
+1. Loo [Resendi](https://resend.com/) konto ning kinnita saatjadomeen `lunaly.ee`.
+2. Loo Resendis API-võti.
+3. Cloudflare'is lisa Workeri keskkonnamuutujad:
+   - saladus `RESEND_API_KEY` — Resendi API-võti;
+   - muutuja `RESEND_FROM_EMAIL` — näiteks `Sõidupäevik <no-reply@lunaly.ee>`.
+4. Seadista Cloudflare Access nii, et `soidupaevik.lunaly.ee` on ligipääsetav ainult lubatud kasutajale. See väldib Resendi saatjakonto kuritarvitamist.
+5. Avalda Worker pärast nende seadistuste lisamist. E-posti saaja aadress salvestatakse ainult kasutaja brauseri LocalStorage'is ning seda saab rakenduse vormist kustutada või muuta.
+
 ## **Kasutamine**
    1. **Üldandmed** nupu kaudu saab sisestada üldandmed  (vajuta **Salvesta üldandmed**). Üldandmeid on võimalik muuta **Muuda** nupu kaudu. Kohustuslik on lisada ettevõte, kasutaja, amet, auto reg.nr., km. hind.
 2. Lisa sõidu kuupäev, marsruut, eesmärk ning spidomeetri alg- ja lõppnäit. Rakendus arvutab läbisõidu automaatselt. Vajuta **Lisa sõit**.
 3. **Eelseadistatud sõidu seadistamine** nupu kaudu on võimalik seadistada kasutaja jaoks tihti kasutuselolev marsruut. **Eelseadistatud sõidu lisamine** nupu kaudu saab selle lisada.
 5. Sõitude tabelis saab kirjeid pliiatsiikooniga muuta ja prügikastiikooniga kustutada.
 6. Kuupäevavahemiku abil saab tabelis sõite filtreerida.
-7. Kasuta nuppe **Ekspordi CSV** või **Ekspordi PDF**, et andmeid eksportida. Lisaks on võimalik **Saada PDF e-mailile** kaudu saata PDF fail otse postkasti.
-8. **Kustuta kogu info** nupu kaudu on võimalik kustutada nii üldandmed kui ka sisestatud sõidud.
+7. Kasuta nuppe **Ekspordi CSV** või **Ekspordi PDF**, et andmeid eksportida.
+8. Kasuta nuppu **Saada PDF e-mailile**, sisesta saaja e-posti aadress ja vajuta **Saada**. Salvestatud aadressi saab samast vormist kustutada.
+9. **Kustuta kogu info** nupu kaudu on võimalik kustutada nii üldandmed kui ka sisestatud sõidud.
