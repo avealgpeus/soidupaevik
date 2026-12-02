@@ -169,14 +169,22 @@ async function looPdf(raport, keskkond) {
   const vastus = await keskkond.BROWSER.quickAction("pdf", {
     html: looPdfHtml(raport),
     pdfOptions: {
-      format: "A4",
+      format: "a4",
       printBackground: true,
       preferCSSPageSize: true,
       margin: { top: "0", right: "0", bottom: "0", left: "0" },
     },
   });
 
-  return new Uint8Array(await vastus.arrayBuffer());
+  const pdfBaidid = new Uint8Array(await vastus.arrayBuffer());
+  const onPdf = pdfBaidid.length >= 5
+    && String.fromCharCode(...pdfBaidid.slice(0, 5)) === "%PDF-";
+
+  if (!onPdf) {
+    throw new Error("Browser Run ei tagastanud PDF-faili.");
+  }
+
+  return pdfBaidid;
 }
 
 function looPdfHtml(raport) {
