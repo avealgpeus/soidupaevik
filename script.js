@@ -315,7 +315,7 @@ function lisaSõit(sündmus) {
       sõit.id === muudetavaSõiduId ? { ...sõit, ...sõiduAndmed } : sõit,
     );
   } else {
-    sõidud.push({ id: crypto.randomUUID(), ...sõiduAndmed });
+    sõidud.push({ id: looSõiduId(), ...sõiduAndmed });
   }
 
   salvestaSõidud();
@@ -990,8 +990,27 @@ function salvestaSõidud() {
   localStorage.setItem(SALVESTUSE_VÕTI, JSON.stringify(sõidud));
 }
 
+function looSõiduId() {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
+    return crypto.randomUUID();
+  }
+
+  // Vanemates mobiilibrauserites puudub crypto.randomUUID().
+  // Ajatempel ja juhuslik osa annavad LocalStorage'i kirjele piisavalt
+  // eristatava tunnuse ka nendes brauserites.
+  return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
 function tänaneKuupäev() {
-  return new Date().toLocaleDateString("en-CA");
+  const kuupäev = new Date();
+  const aasta = kuupäev.getFullYear();
+  const kuu = String(kuupäev.getMonth() + 1).padStart(2, "0");
+  const päev = String(kuupäev.getDate()).padStart(2, "0");
+
+  return `${aasta}-${kuu}-${päev}`;
 }
 
 function vormindaKuupäev(kuupäev) {

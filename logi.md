@@ -138,3 +138,7 @@
 
 - Kasutaja palvel vaatasin üle projekti kausta sisu. Tavaloendis polnud ühtegi kirjet ja peidetud kirjete loendis oli ainult `.git`.
 - Kasutaja soovis, et projekti tegevustest saaks hiljem koostada päevade kaupa blogipostitusi. Lisasin faili `AGENTS.md` töölogi pidamise juhise ja alustasin logi failis `./logi.md`.
+## 2026-12-03
+
+- Kasutaja teatas, et arvutis saab sõitu lisada, kuid telefonis „Lisa sõit” ei toimi. Uurisin vormi ning leidsin salvestusvoost kaks mobiilibrauseris sõltuvat kohta: `crypto.randomUUID()` ei ole vanemates telefonibrauserites alati olemas ja `toLocaleDateString("en-CA")` ei taga kõigis piirkonnaseadetes HTML-kuupäevaväljale sobivat `aaaa-kk-pp` kuju.
+- Muutsin sõidu ID loomise ühilduvaks: kui `crypto.randomUUID()` puudub, kasutatakse ajatempli ja juhuarvu kombinatsiooni. Kuupäeva väärtus koostatakse nüüd alati otse aastast, kuust ja päevast. See eemaldab mobiilibrauseri versioonist ning telefonis valitud kuju- ja piirkonnasätetest tuleneva salvestuse katkemise riski.
