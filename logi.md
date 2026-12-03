@@ -142,3 +142,4 @@
 
 - Kasutaja teatas, et arvutis saab sõitu lisada, kuid telefonis „Lisa sõit” ei toimi. Uurisin vormi ning leidsin salvestusvoost kaks mobiilibrauseris sõltuvat kohta: `crypto.randomUUID()` ei ole vanemates telefonibrauserites alati olemas ja `toLocaleDateString("en-CA")` ei taga kõigis piirkonnaseadetes HTML-kuupäevaväljale sobivat `aaaa-kk-pp` kuju.
 - Muutsin sõidu ID loomise ühilduvaks: kui `crypto.randomUUID()` puudub, kasutatakse ajatempli ja juhuarvu kombinatsiooni. Kuupäeva väärtus koostatakse nüüd alati otse aastast, kuust ja päevast. See eemaldab mobiilibrauseri versioonist ning telefonis valitud kuju- ja piirkonnasätetest tuleneva salvestuse katkemise riski.
+- Saatsin paranduse GitHubi commit'iga `bf80347`. Cloudflare'i build lõpetas olekuga „Ready” ning tootmises on versioon `63929517`; mobiilibrauseri ühilduvuse parandus on avalikult kasutatav.
