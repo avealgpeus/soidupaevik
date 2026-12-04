@@ -103,9 +103,10 @@ PDF-i e-postiga saatmine kasutab Cloudflare Workerit ja Resendi e-posti API-t. R
 ## **Kasutamine**
    1. **Üldandmed** nupu kaudu saab sisestada üldandmed  (vajuta **Salvesta üldandmed**). Üldandmeid on võimalik muuta **Muuda** nupu kaudu. Kohustuslik on lisada ettevõte, kasutaja, amet, auto reg.nr., km. hind.
 2. Lisa sõidu kuupäev, marsruut, eesmärk ning spidomeetri alg- ja lõppnäit. Rakendus arvutab läbisõidu automaatselt. Vajuta **Lisa sõit**.
-3. **Eelseadistatud sõidu seadistamine** nupu kaudu on võimalik seadistada kasutaja jaoks tihti kasutuselolev marsruut. **Eelseadistatud sõidu lisamine** nupu kaudu saab selle lisada.
+3. **Eelseadistatud sõidu seadistamine** nupu kaudu on võimalik seadistada kasutaja jaoks tihti kasutuselolev marsruut. **Eelseadistatud sõidu lisamine** nupu kaudu saab selle lisada. Lisaks on võimalik lisada eelseadistatud sõitu mitmele kuupäevale **Mitme eelseadistatud sõidu lisamine** nupu kaudu.
 5. Sõitude tabelis saab kirjeid pliiatsiikooniga muuta ja prügikastiikooniga kustutada.
 6. Kuupäevavahemiku abil saab tabelis sõite filtreerida.
 7. Kasuta nuppe **Ekspordi CSV** või **Ekspordi PDF**, et andmeid eksportida.
 8. Kasuta nuppu **Saada PDF e-mailile**, sisesta saaja e-posti aadress ja vajuta **Saada**. Salvestatud aadressi saab samast vormist kustutada.
 9. **Kustuta kogu info** nupu kaudu on võimalik kustutada nii üldandmed kui ka sisestatud sõidud.
+10. Rakendus on kättesaadav veebilehel https://soidupaevik.lunaly.ee/.
