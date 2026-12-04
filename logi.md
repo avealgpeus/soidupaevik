@@ -6,6 +6,7 @@
 - Kasutaja palus muuta mitme eelseadistatud sõidu lisamise kinnitusteate roheliseks. Lisasin sõiduvormi teadetele eraldi eduoleku: teade „Lisati … eelseadistatud sõitu.” on nüüd rohelise tekstiga helerohelisel taustal, kuid veateated jäävad punaseks.
 - Kontrollisin JavaScripti süntaksit ja Git-i vormingut; kontrollid läbisid veata. Saatsin mõlemad kujundusparandused GitHubi commit'iga `8771dad`.
 - Kasutaja pilt näitas, et telefonis jäid esimene ja teine eelseadistatud nupp siiski kokku. Uurimine leidis põhjuse: üldine `.tabeli-nupp` reegel tuli stiilifailis hiljem ning kirjutas esimese nupu alumise välisvahe üle. Muutsin esimese nupu valija täpsemaks ja määrasin sellele 16-pikslise alumise välisvahe, mis jõustub ka mobiilivaates.
+- Kontrollisin Git-i vormingut; kontroll ei leidnud vigu. Parandus on saadetud GitHubi commit'iga `296f54c`.
 
 - Kasutaja soovis lisada „Lisa sõit” sektsiooni nupu „Mitme eelseadistatud sõidu lisamine”. Nupp avab kalendri, kus saab aktiivseks valida mitu kuupäeva, ning sisaldab valikuid „Tühista” ja „Lisa sõidud”.
 - Rakendasin mitme valikuga kuukalendri ja kuude vahel liikumise. Sõidud luuakse valitud kuupäevadele ajalises järjestuses eelseadistatud marsruudi, eesmärgi ja sõidu pikkusega. Spidomeetri algnäit võetakse valitud perioodile eelneva sõidu lõppnäidust ning järgmise lisatava sõidu algnäiduks kasutatakse eelmise loodud sõidu lõppnäitu. Kui valik puudub, eelseadistuses pole sõidu pikkust või varasem spidomeetrinäit puudub, kuvatakse enne lisamist selge veateade.
