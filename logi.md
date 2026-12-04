@@ -1,5 +1,9 @@
 # Sõidupäeviku töölogi
 
+## 2026-12-04
+
+- Kasutaja soovis sõitude tabelis ning CSV- ja PDF-aruannetes järjestust vanimast sõidust uusimani. Muutsin nii tabeli otsese sorteerimise kui ka ekspordifunktsioonide kasutatava ühise sorteerimisfunktsiooni kasvavaks kuupäevajärjekorraks. Sama järjekord kehtib ka e-postiga saadetavale PDF-ile, sest see kasutab sama aruandeandmestikku.
+
 ## 2026-12-02
 
 - Kasutaja kinnitas, et e-kirjaga saadud PDF ei vasta brauseri „Ekspordi PDF” kujundusele ning palus töö tegelikult lõpuni teha. Cloudflare Workeri sätetes lisasin Browser Run sidumise nimega `BROWSER`. See võimaldab Workeril genereerida PDF-i HTML-ist, mitte ehitada seda käsitsi PDF-käskudega.

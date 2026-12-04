@@ -462,7 +462,7 @@ function kuvaSõidud() {
     sõitudeNimekiri.append(rida);
   } else {
     const järjestatudSõidud = [...nähtavadSõidud].sort((esimene, teine) =>
-      teine.kuupäev.localeCompare(esimene.kuupäev),
+      esimene.kuupäev.localeCompare(teine.kuupäev),
     );
 
     järjestatudSõidud.forEach((sõit) => {
@@ -781,7 +781,7 @@ function looPdfEpostiRaport() {
 
 function järjestatudSõidud(sõidudJärjestamiseks) {
   return [...sõidudJärjestamiseks].sort((esimene, teine) =>
-    teine.kuupäev.localeCompare(esimene.kuupäev),
+    esimene.kuupäev.localeCompare(teine.kuupäev),
   );
 }
 
