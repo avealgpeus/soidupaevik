@@ -235,8 +235,8 @@ label {
   cursor: not-allowed;
 }
 
-.eelseadistuse-avaja {
-  margin: 0 6px 10px 0;
+.eelseadistuse-avaja.tabeli-nupp {
+  margin: 0 6px 16px 0;
 }
 
 .mitme-sõidu-juhis {
