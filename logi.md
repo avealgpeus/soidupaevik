@@ -3,6 +3,7 @@
 ## 2026-12-04
 
 - Kasutaja soovis sõitude tabelis ning CSV- ja PDF-aruannetes järjestust vanimast sõidust uusimani. Muutsin nii tabeli otsese sorteerimise kui ka ekspordifunktsioonide kasutatava ühise sorteerimisfunktsiooni kasvavaks kuupäevajärjekorraks. Sama järjekord kehtib ka e-postiga saadetavale PDF-ile, sest see kasutab sama aruandeandmestikku.
+- Sõntaksikontroll ja muutuste vorminduskontroll läbisid. Saatsin muudatuse GitHubi commit'iga `c2a7d82`; Cloudflare'i haldusvaheleht ei olnud selle järel enam automaatse kontrolli sessioonis saadaval, mistõttu buildi lõppolekut ei kontrollitud selle tööetapi jooksul.
 
 ## 2026-12-02
 
