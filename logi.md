@@ -2,6 +2,9 @@
 
 ## 2026-12-04
 
+- Kasutaja märkis, et mobiilivaates olid eelseadistatud sõidu seadistamise ja lisamise nupud kokku. Lisatud esimesele nupule 6-piksline parempoolne välisvahe, mis ühtlustab selle vahe järgmiste eelseadistatud nuppude vahelise vahega.
+- Kasutaja palus muuta mitme eelseadistatud sõidu lisamise kinnitusteate roheliseks. Lisasin sõiduvormi teadetele eraldi eduoleku: teade „Lisati … eelseadistatud sõitu.” on nüüd rohelise tekstiga helerohelisel taustal, kuid veateated jäävad punaseks.
+
 - Kasutaja soovis lisada „Lisa sõit” sektsiooni nupu „Mitme eelseadistatud sõidu lisamine”. Nupp avab kalendri, kus saab aktiivseks valida mitu kuupäeva, ning sisaldab valikuid „Tühista” ja „Lisa sõidud”.
 - Rakendasin mitme valikuga kuukalendri ja kuude vahel liikumise. Sõidud luuakse valitud kuupäevadele ajalises järjestuses eelseadistatud marsruudi, eesmärgi ja sõidu pikkusega. Spidomeetri algnäit võetakse valitud perioodile eelneva sõidu lõppnäidust ning järgmise lisatava sõidu algnäiduks kasutatakse eelmise loodud sõidu lõppnäitu. Kui valik puudub, eelseadistuses pole sõidu pikkust või varasem spidomeetrinäit puudub, kuvatakse enne lisamist selge veateade.
 - Saatsin funktsiooni GitHubi commit'iga `fef3c11`. Kontrollisin avalikku lehte eraldi taustatabil: nupp on nähtav, avab mitme kuupäeva valikuga kalendriakna ning aknas on „Tühista” ja „Lisa sõidud” nupud. Kontrolli käigus sõite ei lisatud ega andmeid ei muudetud.

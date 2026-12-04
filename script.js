@@ -310,6 +310,11 @@ function määraÜldandmeteMuutmisrežiim(onMuutmisrežiim) {
   }
 }
 
+function näitaSõiduTeadet(teade, onEdu = false) {
+  vormiTeade.textContent = teade;
+  vormiTeade.classList.toggle("vormi-teade--edu", Boolean(teade) && onEdu);
+}
+
 function lisaSõit(sündmus) {
   sündmus.preventDefault();
 
@@ -318,7 +323,7 @@ function lisaSõit(sündmus) {
   );
 
   if (!onTäidetud) {
-    vormiTeade.textContent = "Täida kõik lahtrid.";
+    näitaSõiduTeadet("Täida kõik lahtrid.");
     return;
   }
 
@@ -328,7 +333,7 @@ function lisaSõit(sündmus) {
   const kilomeetrid = lõppNäit - algNäit;
 
   if (!Number.isFinite(kilomeetrid) || kilomeetrid <= 0) {
-    vormiTeade.textContent = "Palun kontrolli spidomeetri alg- ja lõppnäitu.";
+    näitaSõiduTeadet("Palun kontrolli spidomeetri alg- ja lõppnäitu.");
     return;
   }
 
@@ -357,7 +362,7 @@ function lisaSõit(sündmus) {
 function lähtestaVorm() {
   sõiduVorm.reset();
   kuupäevaSisend.value = tänaneKuupäev();
-  vormiTeade.textContent = "";
+  näitaSõiduTeadet("");
   muudetavaSõiduId = null;
   kasutatakseEelseadistust = false;
   salvestaNupp.textContent = "Lisa sõit";
@@ -389,13 +394,13 @@ function lisaEelseadistatudSõit() {
   }
 
   uuendaEelseadistatudLõppnäitu();
-  vormiTeade.textContent = "";
+  näitaSõiduTeadet("");
   kuvaArvutatudLäbisõit();
 }
 
 function avaMitmeSõiduAken() {
   if (!onEelseadistusTäidetud()) {
-    vormiTeade.textContent = "Seadista enne eelseadistatud sõit.";
+    näitaSõiduTeadet("Seadista enne eelseadistatud sõit.");
     return;
   }
 
@@ -497,7 +502,7 @@ function lisaMituEelseadistatudSõitu() {
   sõidud.push(...uuedSõidud);
   salvestaSõidud();
   kuvaSõidud();
-  vormiTeade.textContent = `Lisati ${uuedSõidud.length} eelseadistatud sõitu.`;
+  näitaSõiduTeadet(`Lisati ${uuedSõidud.length} eelseadistatud sõitu.`, true);
   mitmeSõiduAken.close();
 }
 
@@ -993,7 +998,7 @@ function alustaMuutmist(sõiduId) {
   lõppNäiduSisend.value = sõit.lõppNäit;
   salvestaNupp.textContent = "Salvesta muudatused";
   tühistaMuutmineNupp.hidden = false;
-  vormiTeade.textContent = "Muudad valitud sõitu.";
+  näitaSõiduTeadet("Muudad valitud sõitu.");
   kuvaArvutatudLäbisõit();
   document.getElementById("marsruut").focus();
 }
