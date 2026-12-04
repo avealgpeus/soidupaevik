@@ -998,7 +998,7 @@ function alustaMuutmist(sõiduId) {
   lõppNäiduSisend.value = sõit.lõppNäit;
   salvestaNupp.textContent = "Salvesta muudatused";
   tühistaMuutmineNupp.hidden = false;
-  näitaSõiduTeadet("Muudad valitud sõitu.");
+  näitaSõiduTeadet("Muudad valitud sõitu.", true);
   kuvaArvutatudLäbisõit();
   document.getElementById("marsruut").focus();
 }
