@@ -2,6 +2,9 @@
 
 ## 2026-12-04
 
+- Kasutaja soovis lisada „Lisa sõit” sektsiooni nupu „Mitme eelseadistatud sõidu lisamine”. Nupp avab kalendri, kus saab aktiivseks valida mitu kuupäeva, ning sisaldab valikuid „Tühista” ja „Lisa sõidud”.
+- Rakendasin mitme valikuga kuukalendri ja kuude vahel liikumise. Sõidud luuakse valitud kuupäevadele ajalises järjestuses eelseadistatud marsruudi, eesmärgi ja sõidu pikkusega. Spidomeetri algnäit võetakse valitud perioodile eelneva sõidu lõppnäidust ning järgmise lisatava sõidu algnäiduks kasutatakse eelmise loodud sõidu lõppnäitu. Kui valik puudub, eelseadistuses pole sõidu pikkust või varasem spidomeetrinäit puudub, kuvatakse enne lisamist selge veateade.
+
 - Kasutaja soovis sõitude tabelis ning CSV- ja PDF-aruannetes järjestust vanimast sõidust uusimani. Muutsin nii tabeli otsese sorteerimise kui ka ekspordifunktsioonide kasutatava ühise sorteerimisfunktsiooni kasvavaks kuupäevajärjekorraks. Sama järjekord kehtib ka e-postiga saadetavale PDF-ile, sest see kasutab sama aruandeandmestikku.
 - Sõntaksikontroll ja muutuste vorminduskontroll läbisid. Saatsin muudatuse GitHubi commit'iga `c2a7d82`; Cloudflare'i haldusvaheleht ei olnud selle järel enam automaatse kontrolli sessioonis saadaval, mistõttu buildi lõppolekut ei kontrollitud selle tööetapi jooksul.
 

@@ -239,6 +239,73 @@ label {
   margin: 0 0 10px;
 }
 
+.mitme-sõidu-juhis {
+  margin: 0 0 16px;
+}
+
+.mitme-sõidu-navigeerimine {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.mitme-sõidu-navigeerimine h3 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+.mitme-sõidu-navigeerimine .tabeli-nupp {
+  margin: 0;
+}
+
+.mitme-sõidu-nädalapäevad,
+.mitme-sõidu-kalender {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.mitme-sõidu-nädalapäevad {
+  color: #52606d;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mitme-sõidu-kalender {
+  margin-top: 6px;
+}
+
+.mitme-sõidu-päev,
+.mitme-sõidu-tühi {
+  min-height: 38px;
+}
+
+.mitme-sõidu-päev {
+  margin: 0;
+  padding: 4px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #1f2933;
+  font-weight: 700;
+}
+
+.mitme-sõidu-päev:hover,
+.mitme-sõidu-päev[aria-pressed="true"] {
+  background-color: #167a4a;
+  border-color: #167a4a;
+  color: #ffffff;
+}
+
+.mitme-sõidu-valik {
+  margin: 16px 0 0;
+  font-weight: 700;
+}
+
 .viimase-andme-nupp:disabled {
   cursor: not-allowed;
   opacity: 0.55;

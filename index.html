@@ -82,6 +82,13 @@
         >
           Eelseadistatud sõidu lisamine
         </button>
+        <button
+          type="button"
+          id="mitme-eelseadistatud-sõidu-nupp"
+          class="eelseadistatud-sõidu-nupp"
+        >
+          Mitme eelseadistatud sõidu lisamine
+        </button>
 
         <form id="sõidu-vorm" novalidate>
           <div class="vormi-väljad">
@@ -304,6 +311,26 @@
           <button type="submit">Salvesta</button>
         </div>
       </form>
+    </dialog>
+
+    <dialog id="mitme-sõidu-aken" aria-labelledby="mitme-sõidu-pealkiri">
+      <h2 id="mitme-sõidu-pealkiri">Mitme eelseadistatud sõidu lisamine</h2>
+      <p class="mitme-sõidu-juhis">Vali kalendrist kuupäevad, millele soovid eelseadistatud sõidu lisada.</p>
+      <div class="mitme-sõidu-navigeerimine">
+        <button type="button" id="mitme-sõidu-eelmine-kuu" class="tabeli-nupp" aria-label="Eelmine kuu">←</button>
+        <h3 id="mitme-sõidu-kuu-pealkiri"></h3>
+        <button type="button" id="mitme-sõidu-järgmine-kuu" class="tabeli-nupp" aria-label="Järgmine kuu">→</button>
+      </div>
+      <div class="mitme-sõidu-nädalapäevad" aria-hidden="true">
+        <span>E</span><span>T</span><span>K</span><span>N</span><span>R</span><span>L</span><span>P</span>
+      </div>
+      <div id="mitme-sõidu-kalender" class="mitme-sõidu-kalender" aria-label="Vali sõidukuupäevad"></div>
+      <p id="mitme-sõidu-valik" class="mitme-sõidu-valik" aria-live="polite">Valitud kuupäevi: 0</p>
+      <p class="vormi-teade" id="mitme-sõidu-teade" role="alert"></p>
+      <div class="kinnituse-tegevused">
+        <button type="button" id="tühista-mitme-sõidu-lisamine" class="teisene-nupp">Tühista</button>
+        <button type="button" id="lisa-mitu-sõitu">Lisa sõidud</button>
+      </div>
     </dialog>
 
     <script src="script.js"></script>

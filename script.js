@@ -19,6 +19,20 @@ const kuuNimed = [
   "novembris",
   "detsembris",
 ];
+const kalendriKuuNimed = [
+  "jaanuar",
+  "veebruar",
+  "märts",
+  "aprill",
+  "mai",
+  "juuni",
+  "juuli",
+  "august",
+  "september",
+  "oktoober",
+  "november",
+  "detsember",
+];
 
 const sõiduVorm = document.getElementById("sõidu-vorm");
 const üldandmeteVorm = document.getElementById("üldandmete-vorm");
@@ -37,6 +51,16 @@ const eelseadistuseAken = document.getElementById("eelseadistuse-aken");
 const eelseadistuseVorm = document.getElementById("eelseadistuse-vorm");
 const eelseadistuseTeade = document.getElementById("eelseadistuse-teade");
 const tühistaEelseadistusNupp = document.getElementById("tühista-eelseadistus");
+const mitmeEelseadistatudSõiduNupp = document.getElementById("mitme-eelseadistatud-sõidu-nupp");
+const mitmeSõiduAken = document.getElementById("mitme-sõidu-aken");
+const mitmeSõiduKalender = document.getElementById("mitme-sõidu-kalender");
+const mitmeSõiduKuuPealkiri = document.getElementById("mitme-sõidu-kuu-pealkiri");
+const mitmeSõiduValik = document.getElementById("mitme-sõidu-valik");
+const mitmeSõiduTeade = document.getElementById("mitme-sõidu-teade");
+const mitmeSõiduEelmineKuuNupp = document.getElementById("mitme-sõidu-eelmine-kuu");
+const mitmeSõiduJärgmineKuuNupp = document.getElementById("mitme-sõidu-järgmine-kuu");
+const tühistaMitmeSõiduLisamineNupp = document.getElementById("tühista-mitme-sõidu-lisamine");
+const lisaMituSõituNupp = document.getElementById("lisa-mitu-sõitu");
 const arvutatudLäbisõiduRida = document.querySelector(".arvutatud-läbisõit");
 const arvutatudKilomeetrid = document.getElementById("arvutatud-kilomeetrid");
 const vormiTeade = document.getElementById("vormi-teade");
@@ -81,6 +105,8 @@ let filtriAlgus = "";
 let filtriLõpp = "";
 let eelseadistus = loeEelseadistus();
 let kasutatakseEelseadistust = false;
+let mitmeSõiduKuu = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let valitudMitmeSõiduKuupäevad = new Set();
 
 kuupäevaSisend.value = tänaneKuupäev();
 laadiÜldandmed();
@@ -112,9 +138,14 @@ avaPdfEmailiVormNupp.addEventListener("click", avaPdfEmailiVorm);
 pdfEmailiVorm.addEventListener("submit", saadaPdfEmailile);
 kustutaPdfEmailNupp.addEventListener("click", kustutaPdfEmail);
 eelseadistatudSõiduNupp.addEventListener("click", lisaEelseadistatudSõit);
+mitmeEelseadistatudSõiduNupp.addEventListener("click", avaMitmeSõiduAken);
 eelseadistuseAvaja.addEventListener("click", avaEelseadistuseAken);
 eelseadistuseVorm.addEventListener("submit", salvestaEelseadistus);
 tühistaEelseadistusNupp.addEventListener("click", () => eelseadistuseAken.close());
+mitmeSõiduEelmineKuuNupp.addEventListener("click", () => muudaMitmeSõiduKuud(-1));
+mitmeSõiduJärgmineKuuNupp.addEventListener("click", () => muudaMitmeSõiduKuud(1));
+tühistaMitmeSõiduLisamineNupp.addEventListener("click", () => mitmeSõiduAken.close());
+lisaMituSõituNupp.addEventListener("click", lisaMituEelseadistatudSõitu);
 eelmineKuuNupp.addEventListener("click", () => muudaValitudKuud(-1));
 järgmineKuuNupp.addEventListener("click", () => muudaValitudKuud(1));
 kustutaKoguInfoNupp.addEventListener("click", () => koguInfoKinnitus.showModal());
@@ -362,10 +393,126 @@ function lisaEelseadistatudSõit() {
   kuvaArvutatudLäbisõit();
 }
 
+function avaMitmeSõiduAken() {
+  if (!onEelseadistusTäidetud()) {
+    vormiTeade.textContent = "Seadista enne eelseadistatud sõit.";
+    return;
+  }
+
+  valitudMitmeSõiduKuupäevad = new Set();
+  mitmeSõiduKuu = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+  mitmeSõiduTeade.textContent = "";
+  kuvaMitmeSõiduKalender();
+  mitmeSõiduAken.showModal();
+}
+
+function muudaMitmeSõiduKuud(kuudeArv) {
+  mitmeSõiduKuu = new Date(
+    mitmeSõiduKuu.getFullYear(),
+    mitmeSõiduKuu.getMonth() + kuudeArv,
+    1,
+  );
+  kuvaMitmeSõiduKalender();
+}
+
+function kuvaMitmeSõiduKalender() {
+  const aasta = mitmeSõiduKuu.getFullYear();
+  const kuu = mitmeSõiduKuu.getMonth();
+  const esimesePäevaNädalapäev = (new Date(aasta, kuu, 1).getDay() + 6) % 7;
+  const päeviKuus = new Date(aasta, kuu + 1, 0).getDate();
+
+  mitmeSõiduKuuPealkiri.textContent = `${kalendriKuuNimed[kuu]} ${aasta}`;
+  mitmeSõiduKalender.replaceChildren();
+
+  for (let indeks = 0; indeks < esimesePäevaNädalapäev; indeks += 1) {
+    const tühiPäev = document.createElement("span");
+    tühiPäev.className = "mitme-sõidu-tühi";
+    tühiPäev.setAttribute("aria-hidden", "true");
+    mitmeSõiduKalender.append(tühiPäev);
+  }
+
+  for (let päev = 1; päev <= päeviKuus; päev += 1) {
+    const kuupäev = `${aasta}-${String(kuu + 1).padStart(2, "0")}-${String(päev).padStart(2, "0")}`;
+    const nupp = document.createElement("button");
+    const onValitud = valitudMitmeSõiduKuupäevad.has(kuupäev);
+
+    nupp.type = "button";
+    nupp.className = "mitme-sõidu-päev";
+    nupp.textContent = päev;
+    nupp.setAttribute("aria-pressed", String(onValitud));
+    nupp.setAttribute("aria-label", `${päev}.${String(kuu + 1).padStart(2, "0")}.${aasta}`);
+    nupp.addEventListener("click", () => {
+      if (valitudMitmeSõiduKuupäevad.has(kuupäev)) {
+        valitudMitmeSõiduKuupäevad.delete(kuupäev);
+      } else {
+        valitudMitmeSõiduKuupäevad.add(kuupäev);
+      }
+
+      kuvaMitmeSõiduKalender();
+    });
+    mitmeSõiduKalender.append(nupp);
+  }
+
+  mitmeSõiduValik.textContent = `Valitud kuupäevi: ${valitudMitmeSõiduKuupäevad.size}`;
+}
+
+function lisaMituEelseadistatudSõitu() {
+  const kuupäevad = [...valitudMitmeSõiduKuupäevad].sort();
+  const sõiduPikkus = Number(eelseadistus.sõiduPikkus);
+
+  if (kuupäevad.length === 0) {
+    mitmeSõiduTeade.textContent = "Vali kalendrist vähemalt üks kuupäev.";
+    return;
+  }
+
+  if (!Number.isFinite(sõiduPikkus) || sõiduPikkus <= 0) {
+    mitmeSõiduTeade.textContent = "Mitme sõidu lisamiseks määra eelseadistuses sõidu pikkus.";
+    return;
+  }
+
+  const eelmineSõit = leiaEelnevSõit(kuupäevad[0]);
+
+  if (!eelmineSõit) {
+    mitmeSõiduTeade.textContent = "Lisa enne valitud kuupäevi vähemalt üks sõit, et saada spidomeetri algnäit.";
+    return;
+  }
+
+  let algNäit = Number(eelmineSõit.lõppNäit);
+  const uuedSõidud = kuupäevad.map((kuupäev) => {
+    const lõppNäit = algNäit + sõiduPikkus;
+    const sõit = {
+      id: looSõiduId(),
+      kuupäev,
+      marsruut: eelseadistus.marsruut,
+      eesmärk: eelseadistus.eesmärk,
+      algNäit,
+      lõppNäit,
+      kilomeetrid: sõiduPikkus,
+    };
+
+    algNäit = lõppNäit;
+    return sõit;
+  });
+
+  sõidud.push(...uuedSõidud);
+  salvestaSõidud();
+  kuvaSõidud();
+  vormiTeade.textContent = `Lisati ${uuedSõidud.length} eelseadistatud sõitu.`;
+  mitmeSõiduAken.close();
+}
+
+function leiaEelnevSõit(kuupäev) {
+  return sõidud
+    .filter((sõit) => sõit.kuupäev <= kuupäev)
+    .sort((esimene, teine) => esimene.kuupäev.localeCompare(teine.kuupäev))
+    .pop() ?? null;
+}
+
 function uuendaEelseadistatudSõiduNuppu() {
   // Eelseadistust saab kasutada ka päris esimese sõidu lisamisel.
   // Sel juhul jääb spidomeetri algnäit tühjaks, kui eelmist sõitu pole.
   eelseadistatudSõiduNupp.disabled = !onEelseadistusTäidetud();
+  mitmeEelseadistatudSõiduNupp.disabled = !onEelseadistusTäidetud();
 }
 
 function käsitleAlgNäiduMuutmist() {
