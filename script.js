@@ -144,7 +144,7 @@ eelseadistuseVorm.addEventListener("submit", salvestaEelseadistus);
 tühistaEelseadistusNupp.addEventListener("click", () => eelseadistuseAken.close());
 mitmeSõiduEelmineKuuNupp.addEventListener("click", () => muudaMitmeSõiduKuud(-1));
 mitmeSõiduJärgmineKuuNupp.addEventListener("click", () => muudaMitmeSõiduKuud(1));
-tühistaMitmeSõiduLisamineNupp.addEventListener("click", () => mitmeSõiduAken.close());
+tühistaMitmeSõiduLisamineNupp.addEventListener("click", sulgeMitmeSõiduAken);
 lisaMituSõituNupp.addEventListener("click", lisaMituEelseadistatudSõitu);
 eelmineKuuNupp.addEventListener("click", () => muudaValitudKuud(-1));
 järgmineKuuNupp.addEventListener("click", () => muudaValitudKuud(1));
@@ -408,7 +408,28 @@ function avaMitmeSõiduAken() {
   mitmeSõiduKuu = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
   mitmeSõiduTeade.textContent = "";
   kuvaMitmeSõiduKalender();
-  mitmeSõiduAken.showModal();
+
+  if (typeof mitmeSõiduAken.showModal === "function") {
+    try {
+      mitmeSõiduAken.showModal();
+      return;
+    } catch (viga) {
+      // Mõnes vanemas mobiilibrauseris on dialog olemas, kuid showModal ei tööta.
+    }
+  }
+
+  mitmeSõiduAken.setAttribute("open", "");
+  mitmeSõiduAken.classList.add("dialoogi-varuava");
+}
+
+function sulgeMitmeSõiduAken() {
+  if (typeof mitmeSõiduAken.close === "function" && mitmeSõiduAken.open) {
+    mitmeSõiduAken.close();
+    return;
+  }
+
+  mitmeSõiduAken.removeAttribute("open");
+  mitmeSõiduAken.classList.remove("dialoogi-varuava");
 }
 
 function muudaMitmeSõiduKuud(kuudeArv) {
@@ -503,7 +524,7 @@ function lisaMituEelseadistatudSõitu() {
   salvestaSõidud();
   kuvaSõidud();
   näitaSõiduTeadet(`Lisati ${uuedSõidud.length} eelseadistatud sõitu.`, true);
-  mitmeSõiduAken.close();
+  sulgeMitmeSõiduAken();
 }
 
 function leiaEelnevSõit(kuupäev) {

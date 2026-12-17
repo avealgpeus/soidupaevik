@@ -1,5 +1,9 @@
 # Sõidupäeviku töölogi
 
+## 2026-12-17
+
+- Kasutaja teatas, et mitme eelseadistatud sõidu lisamise kalender avaneb arvutis, kuid mitte telefonis. Kontroll näitas, et kalendriaken sõltus ainult HTML `dialog` elemendi `showModal()` meetodist, mille tugi ja käitumine võib mobiilibrauserites erineda. Lisasin varuavaja: kui `showModal()` puudub või ebaõnnestub, kuvatakse sama kalender fikseeritud aknana ekraani keskel ning selle saab sulgeda nupuga „Tühista” või pärast sõitude lisamist.
+
 ## 2026-12-04
 
 - Kasutaja märkis, et mobiilivaates olid eelseadistatud sõidu seadistamise ja lisamise nupud kokku. Lisatud esimesele nupule 6-piksline parempoolne välisvahe, mis ühtlustab selle vahe järgmiste eelseadistatud nuppude vahelise vahega.
