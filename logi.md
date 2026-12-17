@@ -3,6 +3,7 @@
 ## 2026-12-17
 
 - Kasutaja teatas, et mitme eelseadistatud sõidu lisamise kalender avaneb arvutis, kuid mitte telefonis. Kontroll näitas, et kalendriaken sõltus ainult HTML `dialog` elemendi `showModal()` meetodist, mille tugi ja käitumine võib mobiilibrauserites erineda. Lisasin varuavaja: kui `showModal()` puudub või ebaõnnestub, kuvatakse sama kalender fikseeritud aknana ekraani keskel ning selle saab sulgeda nupuga „Tühista” või pärast sõitude lisamist.
+- JavaScripti süntaksi- ja Git-i vormingukontrollid läbisid veata. Esimene push peatati, sest GitHubi `main`-harusse oli vahepeal lisatud README juhiste muudatus. Kontroll näitas, et see ei kattu kalendriakna failidega; asetasin paranduse rebase'iga selle peale ja saatsin ühendatud haru GitHubi commit'iga `f1a3564`.
 
 ## 2026-12-04
 
